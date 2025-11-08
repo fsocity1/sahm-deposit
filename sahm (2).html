@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahm Deposit</title>
+<style>
+  body, html {
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    height:100%;
+  }
+  body {
+    background-image: url('https://app.sahmcapital.com/assets/images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .container {
+    background: rgba(255,255,255,0.95);
+    padding: 30px 40px;
+    border-radius: 10px;
+    width: 350px;
+    text-align: center;
+  }
+  .logo-text {
+    font-size: 36px;
+    font-weight: bold;
+    color: #0284c7;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 20px;
+  }
+  h2 {
+    margin-bottom: 20px;
+    color:#0284c7;
+  }
+  input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+  button {
+    background: linear-gradient(90deg,#38bdf8,#a7f3d0);
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000;
+  }
+  .info {
+    background:#f9fafb;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:10px;
+    font-size:16px;
+    word-break: break-all;
+  }
+  .copy-btn {
+    margin-top:5px;
+    padding:6px 12px;
+    font-size:14px;
+    cursor:pointer;
+    border:none;
+    background-color:#38bdf8;
+    color:white;
+    border-radius:5px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo-text">Sahm</div>
+  
+  <form id="depositForm">
+    <h2>Deposit</h2>
+    <label>Telephone number</label>
+    <div style="display:flex; gap:5px;">
+      <select>
+        <option>+966</option>
+      </select>
+      <input type="text" id="phoneNumber" placeholder="Telephone number" required>
+    </div>
+    <button type="submit">Deposit</button>
+  </form>
+
+  <div id="depositDetails" style="display:none;">
+    <h2>Deposit Details</h2>
+    <div class="info"><strong>Account Number:</strong> <span id="accountNumber"></span></div>
+    <div class="info">
+      <strong>IBAN Number:</strong> <span id="iban">123456789</span><br>
+      <button class="copy-btn" onclick="copyIBAN()">Copy IBAN</button>
+    </div>
+    <div class="info"><strong>Account Name:</strong> Sahm</div>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('depositForm');
+  const details = document.getElementById('depositDetails');
+  const accountNumberSpan = document.getElementById('accountNumber');
+  const phoneInput = document.getElementById('phoneNumber');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    accountNumberSpan.textContent = phoneInput.value;
+    form.style.display = 'none';
+    details.style.display = 'block';
+  });
+
+  function copyIBAN(){
+    const iban = document.getElementById('iban').innerText;
+    navigator.clipboard.writeText(iban).then(()=>{
+      alert('IBAN copied to clipboard!');
+    });
+  }
+</script>
+</body>
+</html>
